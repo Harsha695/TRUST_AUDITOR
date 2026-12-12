@@ -944,6 +944,28 @@ def _render_review_section(ocr_lines, farm_score, rev_info, from_ocr=True):
             else:
                 st.caption("No readable text lines were extracted by EasyOCR.")
     st.markdown("</div>", unsafe_allow_html=True)
+
+
+def sample_preset_probs(test_df, n_high, n_low, seed):
+    if "fake_prob" not in test_df.columns:
+        raise ValueError(f"Expected 'fake_prob' column in {TEST_REVIEW_SCORES_PATH}.")
+    probs_series = pd.to_numeric(test_df["fake_prob"], errors="coerce").dropna()
+    low_pool = probs_series[probs_series <= 0.15]
+    high_pool = probs_series[probs_series >= 0.70]
+    if low_pool.empty or high_pool.empty:
+        raise ValueError("Reference review dataset does not have both low- and high-risk slices.")
+
+    rng = np.random.default_rng(seed)
+    parts = []
+    if n_low > 0:
+        idx_low = rng.choice(low_pool.index.to_numpy(), size=n_low, replace=len(low_pool) < n_low)
+        parts.append(low_pool.loc[idx_low].to_numpy(dtype=float))
+    if n_high > 0:
+        idx_high = rng.choice(high_pool.index.to_numpy(), size=n_high, replace=len(high_pool) < n_high)
+        parts.append(high_pool.loc[idx_high].to_numpy(dtype=float))
+    return np.concatenate(parts) if parts else np.array([], dtype=float)
+
+
 def parse_review_csv(source, selected_listing_id=None):
     try:
         df = pd.read_csv(source)
