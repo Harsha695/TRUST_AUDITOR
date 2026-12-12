@@ -477,6 +477,60 @@ def inject_custom_css():
             border-radius: 999px;
             transition: width 0.35s ease;
         }
+        /* Mobile responsiveness */
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 0.9rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        padding-bottom: 1.5rem;
+    }
+    .hero-inner {
+        padding: 1rem 1.1rem;
+    }
+    .hero-title {
+        font-size: 1.28rem;
+        line-height: 1.25;
+    }
+    .hero-sub {
+        font-size: 0.84rem;
+    }
+    .glass-card {
+        padding: 0.9rem 0.95rem;
+        border-radius: 12px;
+    }
+    .card-title {
+        font-size: 0.95rem;
+    }
+    .pill-badge {
+        font-size: 0.74rem;
+        padding: 3px 9px;
+    }
+    .mode-banner {
+        padding: 8px 12px;
+        gap: 6px;
+    }
+    /* Make the SVG Trust Score gauge scale cleanly on narrow screens */
+    svg[aria-label="Trust Score Gauge"] {
+        width: 148px;
+        height: 148px;
+    }
+    /* Prevent metric values from clipping or wrapping awkwardly */
+    [data-testid="stMetricValue"] {
+        font-size: 1.35rem;
+    }
+    /* Full-width primary Analyze button on phones */
+    .stButton > button {
+        width: 100%;
+    }
+    /* Make radio options easier to tap */
+    [data-testid="stRadio"] > div {
+        gap: 0.4rem;
+    }
+    [data-testid="stHorizontalBlock"] {
+        gap: 0.5rem;
+    }
+}
         </style>
         """,
         unsafe_allow_html=True,
