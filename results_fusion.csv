@@ -1,0 +1,4 @@
+,CV AUC (mean),std,folds,small_sample_warning
+Module A only (reviews),0.94,0.139,5,True
+Module B only (dark UI),1.0,0.0,5,True
+Fused (A + B),0.971,0.077,5,True

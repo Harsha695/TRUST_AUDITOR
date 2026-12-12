@@ -1,0 +1,13 @@
+torch
+torchvision
+ultralytics
+scikit-learn
+scipy
+pandas
+numpy
+pillow
+opencv-python-headless
+streamlit
+joblib
+pyyaml
+easyocr

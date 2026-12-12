@@ -1,0 +1,3 @@
+,AUC,Avg Precision,F1 (fake class)
+Baseline (features only),0.7778,0.391,0.4197
+GraphSAGE (features + graph),0.9018,0.6956,0.6321
